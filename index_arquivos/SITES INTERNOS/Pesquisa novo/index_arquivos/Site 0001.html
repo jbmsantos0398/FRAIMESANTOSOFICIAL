@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Site em branco</title>
+<meta name="claude:search" content="Site em branco com uma barra de pesquisa fixa no topo. A pessoa digita uma palavra e a página destaca onde ela aparece no conteúdo, com botões de anterior e próximo. Visual limpo, branco no claro e preto no escuro. Também: página vazia, modelo inicial, blank page.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f2f2f2);--field:light-dark(#f1f1f1,#242424);--dim:light-dark(#5c5c5c,#ababab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+header{position:fixed;inset:0 0 auto;z-index:10;padding:12px 16px;background:var(--bg)}
+form{display:flex;align-items:center;gap:4px;max-width:680px;margin:auto;padding:0 6px 0 18px;background:var(--field);border-radius:26px}
+form:focus-within{outline:2px solid var(--ink)}
+input{flex:1;height:52px;border:0;outline:0;background:none;color:inherit;font:inherit}
+input::placeholder{color:var(--dim);opacity:1}
+output{color:var(--dim);font-size:14px;white-space:nowrap}
+button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+button:hover{background:var(--bg)}button:focus-visible{outline:2px solid var(--ink)}
+button svg{display:block;margin:auto}
+[hidden]{display:none!important}
+main{max-width:1100px;min-height:100vh;margin:auto;padding:100px 16px 48px;overflow-wrap:anywhere}
+::highlight(achado){background:#ffe066;color:#111}
+::highlight(atual){background:#ff8a00;color:#111}
+</style>
+</head>
+<body>
+<header>
+<form id="busca" role="search">
+<input id="q" type="search" placeholder="Pesquisar no site" aria-label="Pesquisar no site" autocomplete="off">
+<output id="total" for="q"></output>
+<button id="ant" type="button" aria-label="Resultado anterior" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 13l6-6 6 6"/></svg></button>
+<button id="prox" type="submit" aria-label="Próximo resultado" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7l6 6 6-6"/></svg></button>
+</form>
+</header>
+
+<main id="conteudo">
+<!-- Coloque o conteúdo do site aqui. A pesquisa encontra tudo que estiver dentro de <main>. -->
+
+
+<!--------------------  _blank --- _self  ---------------------->
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.topnav {
+  overflow: hidden;
+  background-color: #333;
+}
+
+.topnav a {
+  float: left;
+  color: #f2f2f2;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+  font-size: 17px;
+}
+
+.topnav a:hover {
+  background-color: #ddd;
+  color: black;
+}
+
+.topnav a.active {
+  background-color: #04AA6D;
+  color: white;
+}
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <a class="active" href="#home">Home</a>
+  <a href="#Xxx">Xxx</a>
+  <a href="#contact">Contact</a>
+  <a href="#about">About</a>
+</div>
+
+<div style="padding-left:16px">
+
+
+
+
+
+<p><li><a name="ancora🔴">ancora🔴</a></li></p>  
+<h2>Top Navigation Example</h2>
+  <p>Some content..</p>
+
+
+
+
+
+
+<p><li><a name="Xxx">Xxx</a></li></p>  
+<h2>Top Navigation Example</h2>
+  <p>Some content..</p>
+
+
+
+
+<p><li><a name="ancora🔴">ancora🔴</a></li></p>  <h2>Top Navigation Example</h2>
+  <p>Some content..</p>
+
+
+
+
+
+
+
+</div>
+
+</body>
+</html>
+
+
+<!--------------------  _blank --- _self  ---------------------->
+
+
+
+
+
+
+
+
+
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id), q = $('q'), main = $('conteudo');
+let found = [], at = 0;
+// Ignora maiúsculas e acentos, sem mudar o número de caracteres
+const plain = s => [...s].map(c => {
+  const p = c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  return p.length === c.length ? p : c;
+}).join('');
+const BLOCK = 'p,h1,h2,h3,h4,h5,h6,li,td,th,div,section,article,blockquote,pre,main';
+
+function search() {
+  found = []; at = 0;
+  const term = plain(q.value.normalize('NFC').trim());
+  if (term) {
+    const walk = document.createTreeWalker(main, NodeFilter.SHOW_TEXT), parts = [];
+    let text = '', last = null, n;
+    while (n = walk.nextNode()) {
+      const el = n.parentElement;
+      if (el.closest('script,style') || !el.getClientRects().length) continue;
+      const block = el.closest(BLOCK);
+      if (last && block !== last) text += '\n';
+      last = block;
+      parts.push({n, start: text.length});
+      text += plain(n.data);
+    }
+    const place = i => { const p = parts.findLast(p => p.start <= i); return [p.n, i - p.start]; };
+    for (let i = text.indexOf(term); i >= 0; i = text.indexOf(term, i + term.length)) {
+      const r = new Range(), [e, o] = place(i + term.length - 1);
+      r.setStart(...place(i)); r.setEnd(e, o + 1);
+      found.push(r);
+    }
+  }
+  show();
+}
+function show() {
+  const some = found.length > 0;
+  $('total').value = some ? `${at + 1} de ${found.length}` : q.value.trim() ? 'Nada encontrado' : '';
+  $('ant').hidden = $('prox').hidden = !some;
+  if (window.Highlight && CSS.highlights) {
+    CSS.highlights.set('achado', new Highlight(...found.filter((_, i) => i !== at)));
+    CSS.highlights.set('atual', new Highlight(...found.slice(at, at + 1)));
+  }
+  if (some) scrollTo({top: scrollY + found[at].getBoundingClientRect().top - innerHeight / 3});
+}
+const step = d => { if (found.length) { at = (at + d + found.length) % found.length; show(); } };
+q.addEventListener('input', search);
+$('busca').addEventListener('submit', e => { e.preventDefault(); step(1); });
+$('ant').addEventListener('click', () => step(-1));
+}
+</script>
+</body>
+</html>
